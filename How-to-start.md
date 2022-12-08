@@ -11,9 +11,13 @@ One requirements to run the pipeline is an existing samplesheet. An easy to to c
   sed -e 's/$/_R1_001.fastq.gz/' rawsample > read1
   sed -e 's/$/_R2_001.fastq.gz/' rawsample > read2
 # Combine the files
-  paste -d'\t' rawsample sample_name lane read1 read2 > samplesheet.tsv
+  paste -d'\t' rawsample sample_name lane read1 read2 > samplesheet.tmp
+# Combine the files
+  paste -d'\t' rawsample sample_name lane read1 read2 > samplesheet.tmp
+# Add another column for placeholder assembly groups
+  awk 'BEGIN {FS=","; OFS="\t"} {print $0,"1"}' samplesheet.tmp > samplesheet.tsv
 # Add the header line
-  sed -i '1s/^/rawsample\tsample_name\tlane\tread1\tread2\n/' samplesheet.tsv
+  sed -i '1s/^/rawsample\tsample_name\tlane\tread1\tread2\tassemblyGroup\n/' samplesheet.tsv
 # Remove the temporary files
-  rm rawsample sample_name lane read1 read2
+  rm rawsample sample_name lane read1 read2 samplesheet.tmp
 ```
