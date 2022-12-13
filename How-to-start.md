@@ -21,3 +21,8 @@ One requirements to run the pipeline is an existing samplesheet. An easy to to c
 # Remove the temporary files
   rm rawsample sample_name lane read1 read2 samplesheet.tmp
 ```
+
+## Assembly group
+The assembly group defines the co-assembly grou a sample is assigned to. Per default, the pipeline create a full coassembly, menaing it creates a metagenome that takes all samples, merges them and then creates a single metagenome for them. However, it is also possible to create metagenome subsetss, based on the value here. 
+
+Here, a numerical value like `1`or `2`is required, indicating the co-assembly number. It is also possible to assign one sample to several co-assembly groups. In that case, he different co-assembly groups need to be separated by comma, e.g. like `1,2`
