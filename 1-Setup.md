@@ -21,3 +21,24 @@ To install it, run
 ```
 git clone --branch dev https://github.com/fischuu/Pipeline-Metagenome.git
 ```
+
+## Software requirements
+The pipeline is preconfigured to use (a) docker/singularity and (b) the slurm queueing system. If you server runs another system, it most likely is supported by Snakemake, but I do not have the experience with other systems and cannot provide a preconfigured resource allocation file for that system, please consult tin that case the relevant part of the Snakemake manual.
+
+Further, all the required software is bundled in ready Docker container and the pipeline is configured such that it downloads the corresponding images automatically. However, if you prefer to use your own docker container or a specific version of a tool, you can change the url of the docker in the pipeline main file `Snakefile-Pipeline-Metagenome.smk` in the part `##### Define the required docker images #####`. In version 0.3.21, the following docker containers are configured
+
+```
+##### Define the required docker images #####
+config["singularity"] = {}
+config["singularity"]["samtools"] = "docker://fischuu/samtools:1.9-0.2"
+config["singularity"]["fastp"] = "docker://fischuu/fastp:0.20.1"
+config["singularity"]["star"] = "docker://fischuu/star:2.7.5a"
+config["singularity"]["wgs"] = "docker://fischuu/wgs:0.2"
+config["singularity"]["r-gbs"] = "docker://fischuu/r-gbs:4.2.1-0.1"
+config["singularity"]["megahit"] = "docker://fischuu/megahit:1.2.9-0.2"
+config["singularity"]["bowtie2"] = "docker://fischuu/bowtie2:2.4.4-0.1"
+config["singularity"]["prodigal"] = "docker://fischuu/prodigal:2.6.3-0.1"
+config["singularity"]["eggnog"] = "docker://fischuu/eggnog:latest"
+config["singularity"]["subread"] = "docker://fischuu/subread:2.0.1-0.1"
+config["singularity"]["concoct"] = "docker://nanozoo/concoct:latest"
+```
