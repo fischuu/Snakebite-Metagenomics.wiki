@@ -42,3 +42,5 @@ config["singularity"]["eggnog"] = "docker://fischuu/eggnog:latest"
 config["singularity"]["subread"] = "docker://fischuu/subread:2.0.1-0.1"
 config["singularity"]["concoct"] = "docker://nanozoo/concoct:latest"
 ```
+
+Naturally, instead of using docker container you can also install the required tools manually on the system. Another option is the use of conda environments, but due to the large amount of files that conda enviroments create I personally do not use them and hence the pipeline is not preconfigured for them.
