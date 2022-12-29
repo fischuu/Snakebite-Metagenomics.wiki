@@ -44,3 +44,6 @@ config["singularity"]["concoct"] = "docker://nanozoo/concoct:latest"
 ```
 
 Naturally, instead of using docker container you can also install the required tools manually on the system. Another option is the use of conda environments, but due to the large amount of files that conda enviroments create I personally do not use them and hence the pipeline is not preconfigured for them.
+
+On important software requirement is of course also Snakemake itself. How to install it is written in the Snakemake manual here:
+https://snakemake.readthedocs.io/en/stable/getting_started/installation.html
