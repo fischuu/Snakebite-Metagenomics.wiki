@@ -47,3 +47,27 @@ Naturally, instead of using docker container you can also install the required t
 
 One important software requirement is of course also Snakemake itself. How to install it is written in the Snakemake manual here:
 https://snakemake.readthedocs.io/en/stable/getting_started/installation.html
+
+## Project setup
+Once the pipeline is installed, you want to apply it to some project data. For that, I prefer to have a separate folder on my `/scratch`-space of my server, e.g.
+
+```
+mkdir -p /scratch/project_10000/Example_Run
+```
+
+Within that project folder, I would then store the pipeline configuration files as well as the raw and the results.
+Hence, I would copy the example files that are shipped with the pipeline to the folder
+
+```
+cd /scratch/project_10000/Example_Run
+cp ~/git/Pipeline-Metagenome/*.yaml .
+cp ~/git/Pipeline-Metagenome/*.sh .
+```
+
+And then also create the folder that will contain the raw data
+
+```
+mkdir -p /scratch/project_10000/Example_Run/FASTQ/RAW
+```
+
+(I have the habbit to write project folders capitalized).
